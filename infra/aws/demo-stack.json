@@ -1,0 +1,48 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Socrates Life - demonstracao temporaria Docker em uma EC2. Nao implementa HA entre zonas.",
+  "Parameters": {
+    "VpcId": {"Type": "AWS::EC2::VPC::Id"},
+    "SubnetId": {"Type": "AWS::EC2::Subnet::Id"},
+    "ImageId": {"Type": "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>", "Default": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"},
+    "InstanceProfile": {"Type": "String", "Default": "LabInstanceProfile", "AllowedPattern": "[A-Za-z0-9+=,.@_-]+"},
+    "SourceRevision": {"Type": "String", "AllowedPattern": "[a-f0-9]{40}", "Description": "Commit imutavel do repositorio que contem o bootstrap revisado"}
+  },
+  "Resources": {
+    "WebSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "Socrates Life demo: somente HTTP redirecionado para HTTPS e HTTPS publico. Sem SSH.",
+        "VpcId": {"Ref": "VpcId"},
+        "SecurityGroupIngress": [
+          {"IpProtocol": "tcp", "FromPort": 80, "ToPort": 80, "CidrIp": "0.0.0.0/0"},
+          {"IpProtocol": "tcp", "FromPort": 443, "ToPort": 443, "CidrIp": "0.0.0.0/0"}
+        ],
+        "Tags": [{"Key": "Project", "Value": "socrates-life"}, {"Key": "Purpose", "Value": "academic-demo"}]
+      }
+    },
+    "DemoInstance": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {"Ref": "ImageId"},
+        "InstanceType": "t3.large",
+        "IamInstanceProfile": {"Ref": "InstanceProfile"},
+        "InstanceInitiatedShutdownBehavior": "stop",
+        "CreditSpecification": {"CPUCredits": "standard"},
+        "MetadataOptions": {"HttpTokens": "required", "HttpPutResponseHopLimit": 1, "HttpEndpoint": "enabled"},
+        "NetworkInterfaces": [{"DeviceIndex": "0", "AssociatePublicIpAddress": true, "SubnetId": {"Ref": "SubnetId"}, "GroupSet": [{"Ref": "WebSecurityGroup"}]}],
+        "BlockDeviceMappings": [{"DeviceName": "/dev/xvda", "Ebs": {"VolumeSize": 30, "VolumeType": "gp3", "Encrypted": true, "DeleteOnTermination": false}}],
+        "Tags": [{"Key": "Name", "Value": "socrates-life-demo"}, {"Key": "Project", "Value": "socrates-life"}, {"Key": "Purpose", "Value": "academic-demo"}],
+        "UserData": {
+          "Fn::Base64": {"Fn::Sub": "#!/bin/bash\nset -euo pipefail\numask 077\ncurl --fail --silent --show-error --location --retry 5 https://raw.githubusercontent.com/mathfonseca-devops/arquitetura_nuvem/${SourceRevision}/infra/aws/bootstrap.sh -o /root/socrates-bootstrap.sh\nexport SOCRATES_REVISION=${SourceRevision}\nbash /root/socrates-bootstrap.sh\n"}
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "InstanceId": {"Value": {"Ref": "DemoInstance"}},
+    "PublicIP": {"Value": {"Fn::GetAtt": ["DemoInstance", "PublicIp"]}},
+    "ApplicationURL": {"Value": {"Fn::Sub": "https://${DemoInstance.PublicIp}.sslip.io"}},
+    "Notes": {"Value": "Aguarde bootstrap e certificado. SSM para administracao. Parada automatica apos 4h de boot. EBS preservado e cobrado mesmo apos parada."}
+  }
+}

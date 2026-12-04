@@ -2,6 +2,8 @@
 
 Projeto acadêmico de aplicação útil em **três camadas e microsserviços Docker**: atendimento documental e organização de leads para uma corretora fictícia de planos de saúde. Implementação local antes de uma futura implantação AWS. Nenhum recurso AWS é provisionado por este repositório.
 
+A [implantação temporária no AWS Academy](infra/aws/README.md) possui template e bootstrap separados para revisão e execução autorizada. O ambiente local e seus volumes permanecem independentes.
+
 **Autor:** Matheus Luiz Fonseca Santos. **Disciplina:** Arquiteturas de Computação em Nuvem. **Apresentação:** 04/12/2026, até 20 minutos. Dados de clientes são fictícios.
 
 ## Entregáveis da atividade
