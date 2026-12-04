@@ -39,6 +39,10 @@ cd /opt/socrates-life
 if [[ ! -d .git ]]; then git init; git remote add origin https://github.com/mathfonseca-devops/arquitetura_nuvem.git; fi
 git fetch --depth 1 origin "$SOCRATES_REVISION"
 git checkout --detach "$SOCRATES_REVISION"
+# Código público e configurações precisam ser legíveis pelos usuários sem privilégios
+# dos contêineres. O .env, o diretório raiz e o .git continuam privados.
+find frontend backend database infra monitoring fixtures -type d -exec chmod 755 {} +
+find frontend backend database infra monitoring fixtures -type f -exec chmod 644 {} +
 python3 - <<'PY'
 from pathlib import Path
 import secrets

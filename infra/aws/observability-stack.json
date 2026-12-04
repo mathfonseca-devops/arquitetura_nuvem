@@ -1,0 +1,93 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Socrates Life: Lambda de verificacao HTTPS sob demanda e dashboard CloudWatch. Sem URL publica da Lambda.",
+  "Parameters": {
+    "TargetUrl": {
+      "Type": "String",
+      "AllowedPattern": "https://[A-Za-z0-9.-]+",
+      "Description": "Origem HTTPS da aplicacao, sem barra final ou caminho"
+    },
+    "InstanceId": {
+      "Type": "AWS::EC2::Instance::Id"
+    },
+    "ExistingRoleName": {
+      "Type": "String",
+      "Default": "LabRole",
+      "AllowedPattern": "[A-Za-z0-9+=,.@_-]+"
+    }
+  },
+  "Resources": {
+    "HealthLogGroup": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "LogGroupName": {
+          "Fn::Sub": "/aws/lambda/${AWS::StackName}-healthcheck"
+        },
+        "RetentionInDays": 7
+      }
+    },
+    "HealthFunction": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "HealthLogGroup",
+      "Properties": {
+        "FunctionName": {
+          "Fn::Sub": "${AWS::StackName}-healthcheck"
+        },
+        "Description": "Verifica o frontend e as APIs sem acessar dados de clientes.",
+        "Runtime": "python3.12",
+        "Handler": "index.lambda_handler",
+        "MemorySize": 128,
+        "Timeout": 20,
+        "Role": {
+          "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${ExistingRoleName}"
+        },
+        "Environment": {
+          "Variables": {
+            "TARGET_URL": {
+              "Ref": "TargetUrl"
+            }
+          }
+        },
+        "Code": {
+          "ZipFile": "\"\"\"AWS Lambda de monitoramento sob demanda. Sem credenciais nem dependências externas.\"\"\"\nimport json\nimport os\nimport time\nimport urllib.error\nimport urllib.parse\nimport urllib.request\n\nPATHS = {'frontend': '/health', 'leads-api': '/api/leads/health/ready', 'knowledge-api': '/api/knowledge/health/ready'}\n\n\ndef lambda_handler(event, context):\n    target = os.environ['TARGET_URL'].rstrip('/')\n    parsed = urllib.parse.urlparse(target)\n    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path:\n        raise ValueError('TARGET_URL deve ser uma origem HTTPS sem credenciais ou caminhos.')\n    # O evento não escolhe o destino: impede usar a função como proxy para URLs arbitrárias.\n    checks = []\n    for component, path in PATHS.items():\n        start = time.monotonic()\n        status = 0\n        error = None\n        try:\n            request = urllib.request.Request(target + path, headers={'User-Agent': 'SocratesLife-HealthLambda/1.0'})\n            with urllib.request.urlopen(request, timeout=4) as response:\n                status = response.status\n                response.read(2048)\n        except urllib.error.HTTPError as exc:\n            status = exc.code\n            error = 'HTTPError'\n        except Exception as exc:\n            error = type(exc).__name__\n        elapsed = round((time.monotonic() - start) * 1000, 2)\n        item = {'component': component, 'status': status, 'available': int(status == 200), 'latency_ms': elapsed}\n        if error:\n            item['error'] = error\n        checks.append(item)\n        print(json.dumps({'_aws': {'Timestamp': int(time.time() * 1000), 'CloudWatchMetrics': [{'Namespace': 'SocratesLife/Components', 'Dimensions': [['Application', 'Component']], 'Metrics': [{'Name': 'Available', 'Unit': 'Count'}, {'Name': 'LatencyMs', 'Unit': 'Milliseconds'}]}]}, 'Application': 'socrates-life', 'Component': component, 'Available': item['available'], 'LatencyMs': elapsed, 'event': 'component_health', 'request_id': context.aws_request_id}))\n    available = int(all(c['available'] for c in checks))\n    print(json.dumps({'_aws': {'Timestamp': int(time.time() * 1000), 'CloudWatchMetrics': [{'Namespace': 'SocratesLife/Health', 'Dimensions': [['Application']], 'Metrics': [{'Name': 'Available', 'Unit': 'Count'}]}]}, 'Application': 'socrates-life', 'Available': available, 'event': 'health_check', 'request_id': context.aws_request_id, 'checks': checks}))\n    return {'statusCode': 200 if available else 503, 'available': bool(available), 'request_id': context.aws_request_id, 'checks': checks}\n"
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "socrates-life"
+          },
+          {
+            "Key": "Purpose",
+            "Value": "academic-demo"
+          }
+        ]
+      }
+    },
+    "OperationsDashboard": {
+      "Type": "AWS::CloudWatch::Dashboard",
+      "Properties": {
+        "DashboardName": {
+          "Fn::Sub": "${AWS::StackName}"
+        },
+        "DashboardBody": {
+          "Fn::Sub": "{\"start\": \"-PT1H\", \"periodOverride\": \"inherit\", \"widgets\": [{\"type\": \"metric\", \"x\": 0, \"y\": 0, \"width\": 8, \"height\": 6, \"properties\": {\"title\": \"EC2: utilização de CPU\", \"region\": \"${AWS::Region}\", \"stat\": \"Average\", \"period\": 300, \"metrics\": [[\"AWS/EC2\", \"CPUUtilization\", \"InstanceId\", \"${InstanceId}\"]]}}, {\"type\": \"metric\", \"x\": 8, \"y\": 0, \"width\": 8, \"height\": 6, \"properties\": {\"title\": \"Aplicação: saúde verificada pela Lambda\", \"region\": \"${AWS::Region}\", \"view\": \"singleValue\", \"stat\": \"Minimum\", \"period\": 60, \"metrics\": [[\"SocratesLife/Health\", \"Available\", \"Application\", \"socrates-life\"]], \"yAxis\": {\"left\": {\"min\": 0, \"max\": 1}}}}, {\"type\": \"metric\", \"x\": 16, \"y\": 0, \"width\": 8, \"height\": 6, \"properties\": {\"title\": \"Lambda: duração e invocações\", \"region\": \"${AWS::Region}\", \"period\": 60, \"metrics\": [[\"AWS/Lambda\", \"Duration\", \"FunctionName\", \"${HealthFunction}\", {\"stat\": \"Average\"}], [\"AWS/Lambda\", \"Invocations\", \"FunctionName\", \"${HealthFunction}\", {\"stat\": \"Sum\", \"yAxis\": \"right\"}]]}}, {\"type\": \"metric\", \"x\": 0, \"y\": 6, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"Disponibilidade por componente (1 = saudável)\", \"region\": \"${AWS::Region}\", \"period\": 60, \"stat\": \"Minimum\", \"metrics\": [[\"SocratesLife/Components\", \"Available\", \"Application\", \"socrates-life\", \"Component\", \"frontend\"], [\"SocratesLife/Components\", \"Available\", \"Application\", \"socrates-life\", \"Component\", \"leads-api\"], [\"SocratesLife/Components\", \"Available\", \"Application\", \"socrates-life\", \"Component\", \"knowledge-api\"]], \"yAxis\": {\"left\": {\"min\": 0, \"max\": 1}}}}, {\"type\": \"metric\", \"x\": 12, \"y\": 6, \"width\": 12, \"height\": 6, \"properties\": {\"title\": \"EC2: falhas de verificação de status\", \"region\": \"${AWS::Region}\", \"period\": 300, \"stat\": \"Maximum\", \"metrics\": [[\"AWS/EC2\", \"StatusCheckFailed\", \"InstanceId\", \"${InstanceId}\"]]}}, {\"type\": \"log\", \"x\": 0, \"y\": 12, \"width\": 24, \"height\": 6, \"properties\": {\"title\": \"Eventos reais da Lambda\", \"region\": \"${AWS::Region}\", \"view\": \"table\", \"query\": \"SOURCE '/aws/lambda/${AWS::StackName}-healthcheck' | fields @timestamp, event, Available, request_id | filter event = 'health_check' | sort @timestamp desc | limit 10\"}}]}"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "FunctionName": {
+      "Value": {
+        "Ref": "HealthFunction"
+      }
+    },
+    "DashboardURL": {
+      "Value": {
+        "Fn::Sub": "https://${AWS::Region}.console.aws.amazon.com/cloudwatch/home?region=${AWS::Region}#dashboards/dashboard/${AWS::StackName}"
+      }
+    },
+    "Notes": {
+      "Value": "Invocacao sob demanda, exige IAM. Nao cria Function URL nem agendamento. LabRole existente, sem ampliar politicas."
+    }
+  }
+}

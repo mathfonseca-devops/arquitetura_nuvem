@@ -24,6 +24,27 @@ Referências: [EC2 T3](https://aws.amazon.com/ec2/instance-types/t3/), [IPv4](ht
 | bootstrap.sh | Instala Docker, verifica Compose, baixa commit fixado e sobe aplicação |
 | compose.cloud.yaml | Acrescenta proxy HTTPS sem alterar as portas locais do projeto |
 | Caddyfile | Terminação HTTPS e encaminhamento para Nginx |
+| observability-stack.json | Lambda sob demanda, retenção dos logs e dashboard CloudWatch |
+
+O [código da Lambda](../../backend/lambda_health) e seus testes ficam separados das APIs. A função monitora os três endpoints de saúde e emite métricas EMF no CloudWatch. Não cria URL pública ou agendamento. As métricas internas das APIs, a documentação OpenAPI e o Grafana permanecem sem acesso público pelo proxy.
+
+## Recriar por IaC
+
+No AWS CloudShell autenticado, clonar o repositório e definir os parâmetros da conta:
+
+```bash
+export AWS_REGION=us-east-1
+export VPC_ID=ID_DA_VPC_EXISTENTE
+export SUBNET_ID=ID_DA_SUBREDE_PUBLICA
+export SOURCE_REVISION=$(git rev-parse HEAD)
+bash scripts/deploy-aws.sh
+# Depois de revisar os recursos e custos:
+bash scripts/deploy-aws.sh --apply
+```
+
+O primeiro comando valida sem criar recursos. `--apply` cria/atualiza as duas stacks. Requer AWS CLI, Python e papéis existentes `LabInstanceProfile`/`LabRole` com as permissões do laboratório. O script não cria IAM. Em outra conta, fornecer `EC2_PROFILE_NAME` e `LAMBDA_ROLE_NAME` apropriados. O template inclui as configurações e o código inline da Lambda, sem exigir um bucket de artefatos ou Terraform.
+
+O código público tem permissões de leitura compatíveis com os usuários sem privilégios dos contêineres. `.env` e a raiz do projeto no host continuam protegidos. A revisão do Git fixa a versão do código usada no bootstrap. Atualizar o parâmetro `SourceRevision` em uma stack existente pode reiniciar a instância, portanto revisar o change set antes de aplicar a um ambiente em uso.
 
 O template precisa de revisão dos parâmetros e autorização antes de criar recursos. `CREATE_COMPLETE` confirma a infraestrutura, não a aplicação. Conferir cloud-init, health checks, emissão do certificado e consulta documental antes de anunciar a URL como funcional.
 

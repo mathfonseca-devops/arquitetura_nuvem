@@ -1,4 +1,5 @@
 'use strict';
+if(!['localhost','127.0.0.1'].includes(location.hostname))document.querySelector('a[href="http://localhost:3002/d/socrates-overview"]')?.remove();
 const $=id=>document.getElementById(id),session=crypto.randomUUID();let token='',current=null;
 const labels={recebido:'Recebido',em_pesquisa:'Em pesquisa',cotado:'Cotado',enviado:'Enviado',concluido:'Concluído'};
 async function api(path,options={}){const r=await fetch(path,{...options,headers:{...(options.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(token?{'X-Admin-Token':token}:{}),...options.headers}});let d;try{d=await r.json()}catch{throw Error('Resposta indisponível. Confira os serviços no Docker.')}if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:JSON.stringify(d.detail));return d}
