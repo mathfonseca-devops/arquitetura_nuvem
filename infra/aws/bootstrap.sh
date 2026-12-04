@@ -30,7 +30,7 @@ install -d /usr/local/lib/docker/cli-plugins
 COMPOSE_VERSION=v2.39.4
 curl --fail --silent --show-error --location --retry 5 "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/docker-compose-linux-x86_64" -o /tmp/docker-compose-linux-x86_64
 curl --fail --silent --show-error --location --retry 5 "https://github.com/docker/compose/releases/download/${COMPOSE_VERSION}/checksums.txt" -o /tmp/compose-checksums.txt
-(cd /tmp && grep ' docker-compose-linux-x86_64$' compose-checksums.txt | sha256sum --check --strict -)
+(cd /tmp && grep 'docker-compose-linux-x86_64$' compose-checksums.txt | sha256sum --check --strict -)
 install -m 0755 /tmp/docker-compose-linux-x86_64 /usr/local/lib/docker/cli-plugins/docker-compose
 docker compose version
 
