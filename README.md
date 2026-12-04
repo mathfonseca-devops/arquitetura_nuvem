@@ -4,7 +4,7 @@ Projeto acadêmico de aplicação útil em **três camadas e microsserviços Doc
 
 A [implantação temporária no AWS Academy](infra/aws/README.md) usa duas stacks CloudFormation reproduzíveis. **Aplicação da sessão:** https://18.209.240.121.sslip.io/. O endereço depende da EC2 e do Learner Lab ativos; pode mudar após reiniciar. O ambiente local e seus volumes permanecem independentes.
 
-**Autor:** Matheus Luiz Fonseca Santos. **Disciplina:** Arquiteturas de Computação em Nuvem. **Apresentação:** 04/12/2026, até 20 minutos. Dados de clientes são fictícios.
+**Autor:** Matheus Luiz Fonseca Santos. **Disciplina:** Arquiteturas de Computação em Nuvem. **Apresentação:** 04/12/2026. Dados de clientes são fictícios.
 
 ## Entregáveis da atividade
 
