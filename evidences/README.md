@@ -1,5 +1,7 @@
 # Evidências reais da execução local
 
+**A execução AWS possui evidências separadas em [aws/README.md](aws/README.md)**, incluindo os 14 testes remotos, Lambda, logs, trace e captura real do CloudWatch. Os arquivos descritos abaixo pertencem à execução local anterior e não devem ser apresentados como se fossem coletados da EC2.
+
 Os arquivos desta pasta são produzidos pela aplicação e pelos scripts de operação, não por exemplos estáticos de logs. Confira timestamps e IDs de requisição.
 
 | Arquivo | O que demonstra |

@@ -1,8 +1,8 @@
 # Demonstração temporária no AWS Academy
 
-Este diretório prepara uma implantação econômica do Docker Compose em **uma EC2 t3.large, 8 GiB de RAM**, com disco gp3 criptografado de 30 GiB. É a demonstração de nuvem do laboratório, sem HA entre zonas. O desenho ECS/RDS Multi-AZ continua sendo a evolução de produção.
+Este diretório implementa a implantação do Docker Compose em **uma EC2 t3.large, 8 GiB de RAM**, com disco gp3 criptografado de 30 GiB. Foi executada e validada no AWS Academy em 04/12/2026. É a demonstração de nuvem do laboratório, sem HA entre zonas. O desenho ECS/RDS Multi-AZ continua sendo a evolução de produção.
 
-## Proposta para revisão antes da criação
+## Configuração utilizada
 
 - Usar exclusivamente o Learner Lab do aluno, região `us-east-1`, VPC e sub-rede pública já existentes.
 - Reutilizar `LabInstanceProfile` para administração pelo Systems Manager. O template não cria usuários, chaves ou papéis IAM.
@@ -33,6 +33,8 @@ O [código da Lambda](../../backend/lambda_health) e seus testes ficam separados
 No AWS CloudShell autenticado, clonar o repositório e definir os parâmetros da conta:
 
 ```bash
+git clone https://github.com/mathfonseca-devops/arquitetura_nuvem.git
+cd arquitetura_nuvem
 export AWS_REGION=us-east-1
 export VPC_ID=ID_DA_VPC_EXISTENTE
 export SUBNET_ID=ID_DA_SUBREDE_PUBLICA
@@ -63,6 +65,8 @@ aws cloudformation create-stack --stack-name socrates-life-demo \
 aws cloudformation describe-stacks --stack-name socrates-life-demo --region us-east-1
 ```
 
+Para conferir os resultados do host já iniciado, via SSM na pasta `/opt/socrates-life`, use `sudo python3 scripts/verify-cloud.py --base https://HOST_DA_APLICACAO --resilience`. O teste cria um pedido fictício, gera tráfego, interrompe/restaura uma réplica e grava relatórios em `evidences/aws/`. Isso altera dados de demonstração; não executar repetidamente como se fosse um health check somente de leitura.
+
 O laboratório pode restringir serviços ou tipos de instância. Se houver AccessDenied, conferir a restrição e adaptar o plano dentro das permissões existentes, sem ampliar papéis ou políticas por conta própria.
 
 ## Administração e monitoramento
@@ -88,4 +92,32 @@ O root EBS usa `DeleteOnTermination=false` para preservar a base ao terminar a i
 
 ## Estado da implantação
 
-Arquivos preparados para revisão. A URL e as evidências remotas só serão registradas após implantação e testes efetivos.
+As stacks `socrates-life-demo` e `socrates-life-observability` chegaram a `CREATE_COMPLETE` em `us-east-1`. Aplicação testada: **https://18.209.240.121.sslip.io/**. [Resultados reais](../../evidences/aws/README.md): 14 verificações passaram, 12/12 respostas durante falha de uma réplica e Lambda com três HTTP 200. O modo demonstrado é extrativo e o documento é fictício.
+
+O timer desta sessão prevê parada em **04/12/2026 às 13:31:48 de São Paulo**. A sessão do Learner Lab pode encerrar antes; sua disponibilidade prevalece. Não considerar esse link uma hospedagem permanente. O disco continua existindo após a parada.
+
+Na primeira instalação foi necessário corrigir o checksum do Compose e a leitura dos arquivos públicos pelos contêineres sem privilégio. As correções estão no bootstrap versionado. O [registro da implantação](../../evidences/aws/deployment.json) distingue o commit inicial da stack e o commit efetivamente executado após a correção. Não atualizar `SourceRevision` apenas para ajustar esse registro, pois isso pode reiniciar o servidor.
+
+## Executar a Lambda e consultar o dashboard
+
+No CloudShell da mesma conta:
+
+```bash
+aws lambda invoke --function-name socrates-life-observability-healthcheck \
+  --region us-east-1 /tmp/socrates-health.json
+cat /tmp/socrates-health.json
+```
+
+Abra [CloudWatch: socrates-life-observability](https://us-east-1.console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards/dashboard/socrates-life-observability). Selecione uma janela que contenha a execução e role até a tabela de eventos. É necessário login na AWS. A Lambda é invocada sob demanda, sem agendamento ou URL pública; uma amostra saudável não equivale a monitoramento contínuo ou SLA.
+
+Para testar o código isoladamente: `python -m unittest discover -s backend/lambda_health -p 'test_*.py'`. Após alterar o handler, regenere o template com `python scripts/build-observability-template.py`, valide e aplique somente a stack de observabilidade se o servidor não precisar mudar.
+
+## Retomar após mudança de IP
+
+Depois de iniciar a instância no Learner Lab, confira o novo IPv4 no EC2. Em uma sessão SSM privada, edite apenas `PUBLIC_HOST` em `/opt/socrates-life/.env` para `NOVO_IP.sslip.io`. Na pasta `/opt/socrates-life`, execute:
+
+```bash
+sudo docker compose -f compose.yaml -f infra/aws/compose.cloud.yaml up -d --force-recreate edge
+```
+
+Confira o novo HTTPS e atualize o parâmetro `TargetUrl` da stack de observabilidade no CloudFormation, mantendo os demais parâmetros. O output original da stack EC2 pode continuar com o IP antigo. Não reaplique toda a stack EC2 apenas para trocar essa URL. Repita a invocação da Lambda e os testes de saúde antes da apresentação.

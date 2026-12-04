@@ -12,7 +12,9 @@ R = executa. A = responde pela entrega. C = consultado. I = informado. Em uma eq
 | Docker, redes, volumes e inicialização | R/A | I |
 | Métricas, logs, traces e dashboard | R/A | I |
 | Testes de integração e resiliência | R/A | I |
-| Documentação técnica e plano AWS | R/A | I |
+| Implantação AWS, EC2, HTTPS e Systems Manager | R/A | I |
+| Lambda, CloudWatch e infraestrutura como código | R/A | I |
+| Documentação técnica e evolução para HA | R/A | I |
 | Preparação e demonstração ao vivo | R/A | I |
 | Revisão e envio da URL no Blackboard | R/A | I |
 

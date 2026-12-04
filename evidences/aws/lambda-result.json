@@ -1,0 +1,1 @@
+{"statusCode": 200, "available": true, "request_id": "07734a2e-688f-4b14-99ef-e1d4158027a6", "checks": [{"component": "frontend", "status": 200, "available": 1, "latency_ms": 533.89}, {"component": "leads-api", "status": 200, "available": 1, "latency_ms": 59.41}, {"component": "knowledge-api", "status": 200, "available": 1, "latency_ms": 79.93}]}

@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-04T13:54:39.427984+00:00",
+  "instances_before": [
+    "628f69bb8fe6",
+    "c7ce902af4f8"
+  ],
+  "samples_during_stop": [
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    },
+    {
+      "status": 200,
+      "instance": "628f69bb8fe6"
+    }
+  ],
+  "all_successful": true,
+  "scope": "Falha de uma réplica. EC2 e PostgreSQL únicos permaneceram disponíveis."
+}

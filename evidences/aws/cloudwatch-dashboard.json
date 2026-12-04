@@ -1,0 +1,167 @@
+{
+  "start": "-PT1H",
+  "periodOverride": "inherit",
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "EC2: utiliza\u00e7\u00e3o de CPU",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 300,
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "i-0a6f5dfd6eabeefe2"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 0,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Aplica\u00e7\u00e3o: sa\u00fade verificada pela Lambda",
+        "region": "us-east-1",
+        "view": "singleValue",
+        "stat": "Minimum",
+        "period": 60,
+        "metrics": [
+          [
+            "SocratesLife/Health",
+            "Available",
+            "Application",
+            "socrates-life"
+          ]
+        ],
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 0,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Lambda: dura\u00e7\u00e3o e invoca\u00e7\u00f5es",
+        "region": "us-east-1",
+        "period": 60,
+        "metrics": [
+          [
+            "AWS/Lambda",
+            "Duration",
+            "FunctionName",
+            "socrates-life-observability-healthcheck",
+            {
+              "stat": "Average"
+            }
+          ],
+          [
+            "AWS/Lambda",
+            "Invocations",
+            "FunctionName",
+            "socrates-life-observability-healthcheck",
+            {
+              "stat": "Sum",
+              "yAxis": "right"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Disponibilidade por componente (1 = saud\u00e1vel)",
+        "region": "us-east-1",
+        "period": 60,
+        "stat": "Minimum",
+        "metrics": [
+          [
+            "SocratesLife/Components",
+            "Available",
+            "Application",
+            "socrates-life",
+            "Component",
+            "frontend"
+          ],
+          [
+            "SocratesLife/Components",
+            "Available",
+            "Application",
+            "socrates-life",
+            "Component",
+            "leads-api"
+          ],
+          [
+            "SocratesLife/Components",
+            "Available",
+            "Application",
+            "socrates-life",
+            "Component",
+            "knowledge-api"
+          ]
+        ],
+        "yAxis": {
+          "left": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "EC2: falhas de verifica\u00e7\u00e3o de status",
+        "region": "us-east-1",
+        "period": 300,
+        "stat": "Maximum",
+        "metrics": [
+          [
+            "AWS/EC2",
+            "StatusCheckFailed",
+            "InstanceId",
+            "i-0a6f5dfd6eabeefe2"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 12,
+      "width": 24,
+      "height": 6,
+      "properties": {
+        "title": "Eventos reais da Lambda",
+        "region": "us-east-1",
+        "view": "table",
+        "query": "SOURCE '/aws/lambda/socrates-life-observability-healthcheck' | fields @timestamp, event, Available, request_id | filter event = 'health_check' | sort @timestamp desc | limit 10"
+      }
+    }
+  ]
+}

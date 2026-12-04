@@ -1,0 +1,66 @@
+{
+  "started_at": "2026-12-04T13:54:10.752893+00:00",
+  "finished_at": "2026-12-04T13:54:11.212057+00:00",
+  "base_url": "https://18.209.240.121.sslip.io",
+  "checks": [
+    {
+      "name": "Frontend responde",
+      "passed": true
+    },
+    {
+      "name": "Leads API pronta",
+      "passed": true
+    },
+    {
+      "name": "Knowledge API pronta",
+      "passed": true
+    },
+    {
+      "name": "Listagem exige token",
+      "passed": true
+    },
+    {
+      "name": "Pedido com idade zero",
+      "passed": true
+    },
+    {
+      "name": "Identificadores de correlação",
+      "passed": true
+    },
+    {
+      "name": "UUID evita duplicação",
+      "passed": true
+    },
+    {
+      "name": "Idade inválida recusada",
+      "passed": true
+    },
+    {
+      "name": "Atualização autenticada",
+      "passed": true
+    },
+    {
+      "name": "Versão antiga retorna conflito",
+      "passed": true
+    },
+    {
+      "name": "Histórico no banco",
+      "passed": true
+    },
+    {
+      "name": "Consulta retorna fontes",
+      "passed": true
+    },
+    {
+      "name": "Modo extrativo explícito",
+      "passed": true
+    },
+    {
+      "name": "Métricas sem acesso público",
+      "passed": true
+    }
+  ],
+  "protocol": "SL-3CC0E4C6",
+  "trace_id": "fc16f19bb0b940b40ec2f048b51e28a9",
+  "data": "Somente dados fictícios."
+}

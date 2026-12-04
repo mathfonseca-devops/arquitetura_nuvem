@@ -1,8 +1,8 @@
 # Sócrates Life — Arquiteturas de Computação em Nuvem
 
-Projeto acadêmico de aplicação útil em **três camadas e microsserviços Docker**: atendimento documental e organização de leads para uma corretora fictícia de planos de saúde. Implementação local antes de uma futura implantação AWS. Nenhum recurso AWS é provisionado por este repositório.
+Projeto acadêmico de aplicação útil em **três camadas e microsserviços Docker**: atendimento documental e organização de leads para uma corretora fictícia de planos de saúde. Executa localmente e foi implantado e testado no AWS Academy em 04/12/2026, com EC2, HTTPS, Lambda e CloudWatch.
 
-A [implantação temporária no AWS Academy](infra/aws/README.md) possui template e bootstrap separados para revisão e execução autorizada. O ambiente local e seus volumes permanecem independentes.
+A [implantação temporária no AWS Academy](infra/aws/README.md) usa duas stacks CloudFormation reproduzíveis. **Aplicação da sessão:** https://18.209.240.121.sslip.io/. O endereço depende da EC2 e do Learner Lab ativos; pode mudar após reiniciar. O ambiente local e seus volumes permanecem independentes.
 
 **Autor:** Matheus Luiz Fonseca Santos. **Disciplina:** Arquiteturas de Computação em Nuvem. **Apresentação:** 04/12/2026, até 20 minutos. Dados de clientes são fictícios.
 
@@ -13,10 +13,12 @@ A [implantação temporária no AWS Academy](infra/aws/README.md) possui templat
 | 0. Responsabilidades da equipe | [Matriz RACI](docs/raci.md) |
 | 1. Desenho e explicação técnica | [Arquitetura, fluxos, HA e observabilidade](docs/arquitetura/README.md) |
 | 2. Código organizado por camadas | [Frontend](frontend), [backend e microsserviços](backend), [banco](database) |
-| 3. IaC opcional | [Compose](compose.yaml) e [configuração de infraestrutura](infra). Terraform não é necessário para executar a etapa local |
+| 3. IaC implementada | [CloudFormation EC2](infra/aws/demo-stack.json), [Lambda/CloudWatch](infra/aws/observability-stack.json) e [script de implantação](scripts/deploy-aws.sh) |
 | 4. Logs e eventos reais | [Evidências](evidences/README.md) e arquivos de execução nessa pasta |
-| 5. Dashboard real | [Dashboard versionado](monitoring/grafana/dashboards/socrates.json) e [captura real](evidences/grafana-dashboard.jpeg) |
-| 6. Apresentação e demonstração | [Slides](docs/apresentacao.pptx) e [roteiro de demonstração ao vivo](docs/demo.md) |
+| 5. Dashboard real | [CloudWatch na AWS](evidences/aws/cloudwatch-dashboard.jpeg) e [Grafana local](evidences/grafana-dashboard.jpeg) |
+| 6. Apresentação e demonstração | [Apresentação final AWS](docs/apresentacao-final-aws.pptx) e [roteiro de demonstração ao vivo](docs/demo.md) |
+
+Conferência de entrega: [checklist da atividade](docs/entrega.md). Na AWS passaram **14 verificações de integração**, **12/12 requisições durante a parada de uma réplica** e uma execução real da Lambda confirmou os três endpoints. Veja [evidências e limites dos resultados](evidences/aws/README.md).
 
 ## Cenário hipotético e problema real
 
@@ -74,6 +76,7 @@ Os dados permanecem nos volumes nomeados. Iniciar o Docker Desktop não inicia a
 - **Knowledge API / FastAPI:** upload e extração de PDFs, metadados, recuperação textual PostgreSQL, persona e histórico de perguntas. Banco `knowledge`, usuário `knowledge_app`.
 - **PostgreSQL:** um servidor no laboratório, com bancos e usuários distintos. Isso reduz o acoplamento do modelo de dados, mas mantém um ponto único de falha físico.
 - **n8n opcional:** adaptador de automação que chama a Knowledge API. A lógica de negócio e o acesso ao banco continuam nos microsserviços.
+- **Lambda AWS:** sonda HTTPS sob demanda de frontend e APIs, com logs e métricas no CloudWatch. [Código e testes](backend/lambda_health) e [IaC](infra/aws) separados das operações do CRM.
 
 Não se trata apenas de um monólito com três contêineres: os domínios leads e conhecimento possuem processos, APIs, armazenamento lógico e ciclos de implantação separados. Compartilham utilitários de instrumentação no repositório para evitar duplicação de código. A fronteira de implantação é o serviço, não o módulo comum.
 
@@ -118,6 +121,6 @@ evidences/                 registros e capturas reais
 
 ## Limitações e próximas etapas
 
-O laboratório não possui tolerância à perda do computador ou do servidor PostgreSQL. As evidências distinguem esse limite do teste de falha de uma réplica. O plano AWS usa múltiplas zonas e RDS Multi-AZ, mas ainda não foi implantado. Token compartilhado é adequado apenas à demonstração local; para clientes reais, adicionar autenticação individual, papéis, proteção de dados, auditoria, HTTPS, gestão de segredos e políticas de retenção. Não existe integração WhatsApp nem envio automático de cotação.
+O laboratório local e a demonstração em uma EC2 não toleram a perda do host ou do PostgreSQL. As evidências distinguem esse limite do teste de falha de uma réplica. A evolução com ECS em múltiplas zonas e RDS Multi-AZ continua sendo um projeto futuro. A AWS implantada usa HTTPS e segredos próprios no servidor. Para clientes reais, adicionar autenticação individual, papéis, proteção de dados, auditoria, gestão centralizada de segredos e políticas de retenção. Não existe integração WhatsApp nem envio automático de cotação.
 
 Os PDFs comerciais não são distribuídos no repositório. Os logs não gravam contato, nome, idades, pergunta ou conteúdo dos documentos. Históricos no banco e backups continuam exigindo proteção. As versões das imagens efetivamente executadas são registradas em `evidences/images.json`; atualizações e testes de vulnerabilidade são etapas antes de produção.

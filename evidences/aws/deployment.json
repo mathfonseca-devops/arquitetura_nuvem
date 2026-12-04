@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-04T13:56:59.658456+00:00",
+  "region": "us-east-1",
+  "instance_id": "i-0a6f5dfd6eabeefe2",
+  "url": "https://18.209.240.121.sslip.io",
+  "source_revision": "5c9ebf21d752e96fa6be9fa6355e782e5533f934",
+  "mode": "extractive",
+  "secret_file_mode": "0o600",
+  "topology": "Uma EC2 com Docker Compose. Sem HA entre zonas.",
+  "initial_cloudformation_revision": "75fc5595f6887f0a1ae2cd372027f0db05d683af",
+  "bootstrap_recovery": "Checksum oficial e leitura dos arquivos corrigidos sem apagar volumes."
+}

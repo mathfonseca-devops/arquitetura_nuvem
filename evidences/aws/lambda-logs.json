@@ -1,0 +1,9 @@
+[
+    {
+        "logStreamName": "2026/12/04/[$LATEST]e2eb8180590a4bccae7484504e2eeb6a",
+        "timestamp": 1796392518876,
+        "message": "{\"_aws\": {\"Timestamp\": 1796392518876, \"CloudWatchMetrics\": [{\"Namespace\": \"SocratesLife/Health\", \"Dimensions\": [[\"Application\"]], \"Metrics\": [{\"Name\": \"Available\", \"Unit\": \"Count\"}]}]}, \"Application\": \"socrates-life\", \"Available\": 1, \"event\": \"health_check\", \"request_id\": \"07734a2e-688f-4b14-99ef-e1d4158027a6\", \"checks\": [{\"component\": \"frontend\", \"status\": 200, \"available\": 1, \"latency_ms\": 533.89}, {\"component\": \"leads-api\", \"status\": 200, \"available\": 1, \"latency_ms\": 59.41}, {\"component\": \"knowledge-api\", \"status\": 200, \"available\": 1, \"latency_ms\": 79.93}]}\n",
+        "ingestionTime": 1796392527758,
+        "eventId": "40060891840000288801416950515696600497122280312128798723"
+    }
+]

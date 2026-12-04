@@ -107,7 +107,44 @@ Em Windows PowerShell antigo, redirecionar binário pode alterar bytes. Prefira 
 
 Para o laboratório, política proposta de backup diário e metas RPO 24 h / RTO 1 h, **a validar em restauração**. Uma imagem Docker não contém os dados dos volumes e não é um backup do banco.
 
-## Evolução AWS, ainda não implantada
+## AWS implantada: demonstração temporária
+
+```mermaid
+flowchart TB
+  client["Cliente HTTPS"] --> edge["Caddy: HTTPS público"]
+  subgraph ec2["EC2 t3.large, uma AZ, Docker Compose"]
+    edge --> front["Frontend e Nginx"]
+    front --> leads["Leads API: 2 réplicas"]
+    front --> knowledge["Knowledge API: 1 réplica"]
+    leads --> pg[("PostgreSQL: bancos separados")]
+    knowledge --> pg
+    disk["EBS gp3 criptografado: volumes persistentes"] --- pg
+  end
+  lambda["Lambda: sonda HTTPS sob demanda"] --> edge
+  lambda --> cw["CloudWatch: métricas, logs e dashboard"]
+  ec2 -.->|"Métricas nativas"| cw
+  admin["Administrador IAM / Systems Manager"] -.-> ec2
+```
+
+Esta topologia foi implantada em `us-east-1` com duas stacks CloudFormation: EC2/security group e Lambda/logs/dashboard. Reutiliza VPC/sub-rede públicas, `LabInstanceProfile` e `LabRole` do laboratório, sem criar IAM. Em outra conta, validar permissões e confiança dos papéis antes da implantação.
+
+O Caddy termina TLS para `IP.sslip.io`, redireciona HTTP e encaminha ao Nginx. Somente 80/443 são públicos; SSH não é aberto. Métricas, OpenAPI e documentação das APIs são bloqueadas no proxy público. Grafana e Prometheus ficam no loopback da EC2, acessíveis por túnel SSM. Prometheus/Loki/Tempo/Grafana continuam em Docker conforme o desenho de observabilidade acima. A EC2 exige IMDSv2 e usa créditos CPU standard.
+
+As APIs executam sem root. O bootstrap permite leitura dos arquivos públicos necessários; segredos novos permanecem em `.env` com modo 0600. O PostgreSQL reside no EBS criptografado de 30 GiB. Reiniciar contêineres preserva os dados. O root EBS não é apagado ao terminar a instância, preservando dados e custo até seu encerramento controlado. Um timer para a EC2 quatro horas após o boot; o Learner Lab também pode encerrá-la.
+
+### Lambda e observabilidade AWS
+
+`backend/lambda_health/handler.py` verifica três destinos configurados por ambiente: frontend, prontidão de leads e prontidão documental. Exige HTTPS, limita tempo e leitura e não permite substituir a URL pelo evento. Não consulta CRM, PDFs ou credenciais das APIs. Sua invocação exige IAM: não há Function URL pública nem agenda periódica.
+
+A função registra JSON `health_check` e métricas Embedded Metric Format: `Available` geral em `SocratesLife/Health` e disponibilidade/latência por componente em `SocratesLife/Components`. Logs retêm sete dias. CPU e status EC2 e duração/invocações Lambda são métricas nativas. O dashboard IaC reúne esses sinais e eventos reais. O request ID Lambda identifica a sonda; os trace IDs das APIs identificam as chamadas da aplicação. Não são o mesmo identificador.
+
+[Evidências AWS](../../evidences/aws/README.md): 14 verificações passaram; 12/12 chamadas HTTP 200 com uma réplica parada; a réplica foi restaurada; Lambda retornou três componentes saudáveis. Prometheus, Loki e Tempo também foram consultados na EC2. Uma amostra saudável não prova disponibilidade contínua. Não há alarme CloudWatch com notificação externa nesta entrega.
+
+### Limites e reprodutibilidade
+
+A EC2, o proxy e o banco são únicos. Duas réplicas no mesmo host protegem contra falha de processo, não contra perda de host, AZ ou banco. A escolha reduz consumo de créditos para a apresentação temporária. Não foram provisionados ALB, ECS, NAT Gateway ou RDS. O IP pode mudar após parar/iniciar. Os [templates e o guia AWS](../../infra/aws/README.md) descrevem parâmetros, custos, retomada e preservação dos dados. IaC recria infraestrutura; não substitui backup/restauração dos bancos.
+
+## Evolução de produção: HA entre zonas, ainda não implantada
 
 ```mermaid
 flowchart TB
@@ -132,7 +169,7 @@ Plano técnico:
 - Logs de contêiner em CloudWatch, coleta de métricas/traces com ADOT ou ferramentas gerenciadas compatíveis. AMP/Managed Grafana ou implantação redundante para evitar um monitoramento central único. Definir retenção e alertas com notificações.
 - Backups automáticos, PITR e ensaio de restauração do RDS. Metas propostas AWS RPO 5 min e RTO 15 min dependem da configuração e dos testes; não são resultados medidos deste projeto.
 
-Não há deploy, conta AWS ou cobrança criados por estes arquivos. O Compose é a prova local. O desenho AWS é a proposta de evolução exigida para discutir HA/escalabilidade. Terraform era opcional e não foi incluído como infraestrutura falsamente provisionada.
+A demonstração EC2 descrita acima está implantada. Este desenho ECS/ALB/RDS é a evolução proposta para HA entre zonas, não um ambiente já criado. A IaC entregue usa CloudFormation para o ambiente efetivamente testado; não existe Terraform ou stack Multi-AZ nesta versão.
 
 ## Referências técnicas
 

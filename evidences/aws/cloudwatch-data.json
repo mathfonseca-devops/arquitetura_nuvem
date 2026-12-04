@@ -1,0 +1,21 @@
+{
+  "Label": "Available",
+  "Datapoints": [
+    {
+      "Timestamp": "2026-12-04 13:55:00+00:00",
+      "Minimum": 1.0,
+      "Unit": "Count"
+    }
+  ],
+  "ResponseMetadata": {
+    "RequestId": "04b4b5d8-bd8b-4022-8f68-ed1ea8b2b46c",
+    "HTTPStatusCode": 200,
+    "HTTPHeaders": {
+      "x-amzn-requestid": "04b4b5d8-bd8b-4022-8f68-ed1ea8b2b46c",
+      "content-type": "application/x-amz-json-1.0",
+      "content-length": "91",
+      "date": "Fri, 04 Dec 2026 13:58:30 GMT"
+    },
+    "RetryAttempts": 0
+  }
+}

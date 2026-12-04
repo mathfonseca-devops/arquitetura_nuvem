@@ -65,4 +65,12 @@ O n8n local é opcional. O fluxo está em `automation/consulta-local.json` e cha
 
 Abra http://localhost:3002/d/socrates-overview. O painel permite visualizar métricas e logs sem login nesta configuração de loopback. A administração usa a senha privada do arquivo de acessos. Se não houver tráfego recente, os gráficos de taxa podem ficar em zero. Execute `node scripts/manage.mjs load` para gerar consultas reais.
 
-Use `docs/apresentacao.pptx` e `docs/demo.md` para a apresentação. O exemplo inclui o print real em `evidences/grafana-dashboard.jpeg`. A aplicação permanece local. Publicar na AWS exige implementar e validar o plano descrito na arquitetura.
+Use `docs/apresentacao-final-aws.pptx` e `docs/demo.md` para a apresentação. As capturas reais estão em `evidences/grafana-dashboard.jpeg` (local) e `evidences/aws/cloudwatch-dashboard.jpeg` (AWS).
+
+## Ambiente AWS independente
+
+A demonstração AWS foi implantada em https://18.209.240.121.sslip.io/. O atendimento e a área do corretor são as mesmas telas. Os pedidos ficam no PostgreSQL da EC2, separados dos dados locais. Somente o documento fictício `fixtures/material-laboratorio.pdf` foi enviado; os PDFs comerciais e credenciais antigas não foram transferidos.
+
+O token administrativo AWS é diferente do local e permanece no arquivo privado `/opt/socrates-life/.env`, acessível ao administrador via Systems Manager. Não projete nem publique esse arquivo. Grafana e Prometheus não possuem link público; consulte-os por port forwarding SSM ou use o dashboard CloudWatch autenticado.
+
+Upload e persona seguem os mesmos passos acima. O `.env` AWS deve ser editado no servidor para habilitar um provedor; depois recrie `knowledge-api` usando **os dois arquivos Compose**, como explicado no [guia AWS](../infra/aws/README.md). A Lambda apenas verifica a saúde HTTP e registra métricas; não responde perguntas, não faz RAG e não recebe dados dos clientes. Nenhuma API da OpenAI/GPT foi usada na aplicação. O n8n anterior continua independente e o perfil n8n local não foi iniciado na EC2.

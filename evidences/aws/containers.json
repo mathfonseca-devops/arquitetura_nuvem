@@ -1,0 +1,301 @@
+[
+  {
+    "Command": "\"caddy run --config …\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "",
+    "ID": "b4cb7aa0339c",
+    "Image": "caddy:2.10.2-alpine",
+    "Labels": "com.docker.compose.project=socrates-cloud,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.service=edge,com.docker.compose.version=2.39.4,com.docker.compose.depends_on=frontend:service_healthy:false,com.docker.compose.image=sha256:aac61abc4024c323602ccb9ee38bd68b147601f518626b2a055e06944e01c510,com.docker.compose.oneoff=False,org.opencontainers.image.documentation=https://caddyserver.com/docs,com.docker.compose.config-hash=21debf4cd61ceff8403e4f3361db59dc901fff8186b3c396cab0e0927a4e5b58,org.opencontainers.image.source=https://github.com/caddyserver/caddy-docker,org.opencontainers.image.title=Caddy,org.opencontainers.image.url=https://caddyserver.com,com.docker.compose.project.working_dir=/opt/socrates-life,org.opencontainers.image.description=a powerful, enterprise-ready, open source web server with automatic HTTPS written in Go,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.vendor=Light Code Labs,org.opencontainers.image.version=v2.10.2,com.docker.compose.container-number=1",
+    "LocalVolumes": "2",
+    "Mounts": "socrates-cloud…,socrates-cloud…,/opt/socrates-…",
+    "Name": "socrates-cloud-edge-1",
+    "Names": "socrates-cloud-edge-1",
+    "Networks": "socrates-cloud_app",
+    "Ports": "0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp, 443/udp, 2019/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "0.0.0.0",
+        "TargetPort": 80,
+        "PublishedPort": 80,
+        "Protocol": "tcp"
+      },
+      {
+        "URL": "::",
+        "TargetPort": 80,
+        "PublishedPort": 80,
+        "Protocol": "tcp"
+      },
+      {
+        "URL": "0.0.0.0",
+        "TargetPort": 443,
+        "PublishedPort": 443,
+        "Protocol": "tcp"
+      },
+      {
+        "URL": "::",
+        "TargetPort": 443,
+        "PublishedPort": 443,
+        "Protocol": "tcp"
+      },
+      {
+        "URL": "",
+        "TargetPort": 443,
+        "PublishedPort": 0,
+        "Protocol": "udp"
+      },
+      {
+        "URL": "",
+        "TargetPort": 2019,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About an hour ago",
+    "Service": "edge",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 41 seconds"
+  },
+  {
+    "Command": "\"/docker-entrypoint.…\"",
+    "CreatedAt": "2026-12-04 13:53:40 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "e0c595f34e62",
+    "Image": "socrates-frontend:1.0",
+    "Labels": "com.docker.compose.service=frontend,com.docker.compose.version=2.39.4,com.docker.compose.config-hash=8e041718e617fb76f35255fa298fde93f7d5216bc61a318eaf7fd183c7282e77,com.docker.compose.container-number=1,com.docker.compose.depends_on=leads-api:service_healthy:false,knowledge-api:service_healthy:false,com.docker.compose.project=socrates-cloud,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.replace=frontend-1,maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>,com.docker.compose.image=sha256:463da73ad433a313f4f36079d485b32d55ed94c004c8aa75aa416b601550ef0e,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=/opt/socrates-life",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "socrates-cloud-frontend-1",
+    "Names": "socrates-cloud-frontend-1",
+    "Networks": "socrates-cloud_app",
+    "Ports": "127.0.0.1:8088->80/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 80,
+        "PublishedPort": 8088,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About a minute ago",
+    "Service": "frontend",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 52 seconds (healthy)"
+  },
+  {
+    "Command": "\"/run.sh\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "",
+    "ID": "7471ff6cf64f",
+    "Image": "grafana/grafana:12.1.0",
+    "Labels": "com.docker.compose.depends_on=prometheus:service_started:false,loki:service_started:false,tempo:service_started:false,com.docker.compose.image=sha256:75006c93b887a310c7d4b21b557de093cb67caa4e1e4d812cbc08edd7580b7e9,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.service=grafana,com.docker.compose.version=2.39.4,maintainer=Grafana Labs <hello@grafana.com>,com.docker.compose.config-hash=eced87c0b059900a815cf822b599f9b113d14015665ce55cc2005d3d774bb172,com.docker.compose.container-number=1,com.docker.compose.project=socrates-cloud,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,org.opencontainers.image.source=https://github.com/grafana/grafana",
+    "LocalVolumes": "1",
+    "Mounts": "/opt/socrates-…,/opt/socrates-…,socrates-cloud…",
+    "Name": "socrates-cloud-grafana-1",
+    "Names": "socrates-cloud-grafana-1",
+    "Networks": "socrates-cloud_monitor-ui,socrates-cloud_observability",
+    "Ports": "127.0.0.1:3002->3000/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 3000,
+        "PublishedPort": 3002,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About an hour ago",
+    "Service": "grafana",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute"
+  },
+  {
+    "Command": "\"uvicorn knowledge.m…\"",
+    "CreatedAt": "2026-12-04 13:53:40 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "0d711ceeaafe",
+    "Image": "socrates-cloud-knowledge-api",
+    "Labels": "com.docker.compose.project=socrates-cloud,com.docker.compose.service=knowledge-api,com.docker.compose.version=2.39.4,com.docker.compose.config-hash=fd204c3ba895532326d7d1bdf2c4e9f709cca3151b9e9acbb2f5f7ea9aa42729,com.docker.compose.image=sha256:18ebd5c53c10752cc7453cc51c9eeb10dd45bfa01fdc72c7330ce81bd2bf6c86,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.replace=knowledge-api-1,com.docker.compose.container-number=1,com.docker.compose.depends_on=postgres:service_healthy:false",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "socrates-cloud-knowledge-api-1",
+    "Names": "socrates-cloud-knowledge-api-1",
+    "Networks": "socrates-cloud_app,socrates-cloud_data,socrates-cloud_observability",
+    "Ports": "8000/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 8000,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About a minute ago",
+    "Service": "knowledge-api",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute (healthy)"
+  },
+  {
+    "Command": "\"uvicorn leads.main:…\"",
+    "CreatedAt": "2026-12-04 13:53:40 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "c7ce902af4f8",
+    "Image": "socrates-cloud-leads-api",
+    "Labels": "com.docker.compose.config-hash=b3b1239f04682ae104ca39c1553c1b87a39e458a2e3a5f31a219ab0e81354016,com.docker.compose.container-number=1,com.docker.compose.image=sha256:4990a9eb7d09e105605525e87f0f9d20807090ba8fbeb6d12e333232b37f80f2,com.docker.compose.oneoff=False,com.docker.compose.project=socrates-cloud,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.replace=leads-api-1,com.docker.compose.service=leads-api,com.docker.compose.depends_on=postgres:service_healthy:false,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.version=2.39.4",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "socrates-cloud-leads-api-1",
+    "Names": "socrates-cloud-leads-api-1",
+    "Networks": "socrates-cloud_data,socrates-cloud_observability,socrates-cloud_app",
+    "Ports": "8000/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 8000,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About a minute ago",
+    "Service": "leads-api",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up 12 seconds (healthy)"
+  },
+  {
+    "Command": "\"uvicorn leads.main:…\"",
+    "CreatedAt": "2026-12-04 13:53:40 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "628f69bb8fe6",
+    "Image": "socrates-cloud-leads-api",
+    "Labels": "com.docker.compose.depends_on=postgres:service_healthy:false,com.docker.compose.project=socrates-cloud,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.replace=leads-api-2,com.docker.compose.config-hash=b3b1239f04682ae104ca39c1553c1b87a39e458a2e3a5f31a219ab0e81354016,com.docker.compose.container-number=2,com.docker.compose.image=sha256:4990a9eb7d09e105605525e87f0f9d20807090ba8fbeb6d12e333232b37f80f2,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.service=leads-api,com.docker.compose.version=2.39.4",
+    "LocalVolumes": "0",
+    "Mounts": "",
+    "Name": "socrates-cloud-leads-api-2",
+    "Names": "socrates-cloud-leads-api-2",
+    "Networks": "socrates-cloud_data,socrates-cloud_observability,socrates-cloud_app",
+    "Ports": "8000/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "",
+        "TargetPort": 8000,
+        "PublishedPort": 0,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About a minute ago",
+    "Service": "leads-api",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute (healthy)"
+  },
+  {
+    "Command": "\"/usr/bin/loki -conf…\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "",
+    "ID": "7a4e3884b8a7",
+    "Image": "grafana/loki:3.5.3",
+    "Labels": "com.docker.compose.depends_on=,com.docker.compose.image=sha256:6d9a4983e8ec383038ca1053eb700a908cba23cc5e94d2bb0bcd713dac744716,com.docker.compose.project=socrates-cloud,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.config-hash=39f0cd613f61df0a23c752cd7cdbc581e67602c923c43f713a2fe23e59f79efe,com.docker.compose.container-number=1,com.docker.compose.oneoff=False,com.docker.compose.service=loki,com.docker.compose.version=2.39.4",
+    "LocalVolumes": "1",
+    "Mounts": "/opt/socrates-…,socrates-cloud…",
+    "Name": "socrates-cloud-loki-1",
+    "Names": "socrates-cloud-loki-1",
+    "Networks": "socrates-cloud_observability",
+    "Ports": "",
+    "Project": "socrates-cloud",
+    "Publishers": [],
+    "RunningFor": "About an hour ago",
+    "Service": "loki",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute"
+  },
+  {
+    "Command": "\"docker-entrypoint.s…\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "healthy",
+    "ID": "7b948a9b0a64",
+    "Image": "postgres:17-alpine",
+    "Labels": "com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.version=2.39.4,com.docker.compose.project=socrates-cloud,com.docker.compose.service=postgres,com.docker.compose.config-hash=33ff02b479a5a6d38611eaccf0dbae73f9e74882c1bc79e520267f9b932d5d1c,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml",
+    "LocalVolumes": "1",
+    "Mounts": "/opt/socrates-…,/opt/socrates-…,socrates-cloud…",
+    "Name": "socrates-cloud-postgres-1",
+    "Names": "socrates-cloud-postgres-1",
+    "Networks": "socrates-cloud_data",
+    "Ports": "",
+    "Project": "socrates-cloud",
+    "Publishers": [],
+    "RunningFor": "About an hour ago",
+    "Service": "postgres",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute (healthy)"
+  },
+  {
+    "Command": "\"/bin/prometheus --c…\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "",
+    "ID": "78f8c0aee613",
+    "Image": "prom/prometheus:v3.5.0",
+    "Labels": "com.docker.compose.config-hash=79ae1577869edc8a52bd79776f0ae7b0844a004d4d7dd70a6f488399d9bc6f0e,com.docker.compose.container-number=1,com.docker.compose.image=sha256:a3bc50fcb50fb1409287c32773d8fe799f6cad5511c4ba3e2e851784e7a05026,com.docker.compose.project=socrates-cloud,com.docker.compose.service=prometheus,com.docker.compose.version=2.39.4,org.opencontainers.image.source=https://github.com/prometheus/prometheus,com.docker.compose.depends_on=,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.project.working_dir=/opt/socrates-life,maintainer=The Prometheus Authors <prometheus-developers@googlegroups.com>",
+    "LocalVolumes": "1",
+    "Mounts": "/opt/socrates-…,/opt/socrates-…,socrates-cloud…",
+    "Name": "socrates-cloud-prometheus-1",
+    "Names": "socrates-cloud-prometheus-1",
+    "Networks": "socrates-cloud_monitor-ui,socrates-cloud_observability",
+    "Ports": "127.0.0.1:9092->9090/tcp",
+    "Project": "socrates-cloud",
+    "Publishers": [
+      {
+        "URL": "127.0.0.1",
+        "TargetPort": 9090,
+        "PublishedPort": 9092,
+        "Protocol": "tcp"
+      }
+    ],
+    "RunningFor": "About an hour ago",
+    "Service": "prometheus",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute"
+  },
+  {
+    "Command": "\"/tempo -config.file…\"",
+    "CreatedAt": "2026-12-04 12:37:57 +0000 UTC",
+    "ExitCode": 0,
+    "Health": "",
+    "ID": "28f11a9d9a87",
+    "Image": "grafana/tempo:2.8.2",
+    "Labels": "com.docker.compose.image=sha256:08c4147d7e1e57d89f0f93d79139a9cce7ca94adb0f550b0aeba98e2fee41562,com.docker.compose.project=socrates-cloud,com.docker.compose.project.working_dir=/opt/socrates-life,com.docker.compose.config-hash=d11d6cacffde984bd9159a62b5a3c14ac4344c9eb7216381edde02b549c462d7,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/opt/socrates-life/compose.yaml,/opt/socrates-life/infra/aws/compose.cloud.yaml,com.docker.compose.service=tempo,com.docker.compose.version=2.39.4,com.docker.compose.container-number=1,com.docker.compose.depends_on=",
+    "LocalVolumes": "1",
+    "Mounts": "/opt/socrates-…,socrates-cloud…",
+    "Name": "socrates-cloud-tempo-1",
+    "Names": "socrates-cloud-tempo-1",
+    "Networks": "socrates-cloud_observability",
+    "Ports": "",
+    "Project": "socrates-cloud",
+    "Publishers": [],
+    "RunningFor": "About an hour ago",
+    "Service": "tempo",
+    "Size": "0B",
+    "State": "running",
+    "Status": "Up About a minute"
+  }
+]
