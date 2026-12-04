@@ -40,7 +40,7 @@ def http(path, method='GET', body=None, admin=False, base=None):
             data = json.loads(data)
         except ValueError:
             pass
-        return response.code, data, dict(response.headers.items())
+        return response.code, data, {key.lower(): value for key, value in response.headers.items()}
 
 def check(name, condition):
     checks.append({'name': name, 'passed': bool(condition)})
