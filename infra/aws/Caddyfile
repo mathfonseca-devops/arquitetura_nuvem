@@ -8,5 +8,7 @@
     request_body {
         max_size 11MB
     }
+    @internal path /api/leads/metrics /api/knowledge/metrics /api/leads/openapi.json /api/knowledge/openapi.json /api/leads/docs* /api/knowledge/docs* /api/leads/redoc* /api/knowledge/redoc*
+    respond @internal 404
     reverse_proxy frontend:80
 }
