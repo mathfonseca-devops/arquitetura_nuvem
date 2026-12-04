@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "service": "knowledge-api"
+        },
+        "value": [
+          1796380965.362,
+          "561"
+        ]
+      },
+      {
+        "metric": {
+          "service": "leads-api"
+        },
+        "value": [
+          1796380965.362,
+          "62"
+        ]
+      }
+    ]
+  }
+}

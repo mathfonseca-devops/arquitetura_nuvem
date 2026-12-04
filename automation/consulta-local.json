@@ -1,0 +1,55 @@
+{
+  "name": "Sócrates Life — Consulta documental local",
+  "nodes": [
+    {
+      "id": "webhook",
+      "name": "Receber consulta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "socrates-local-chat",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "knowledge",
+      "name": "Consultar microsserviço de conhecimento",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://knowledge-api:8000/v1/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({message:$json.body.message,session_id:$json.body.session_id}) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Receber consulta": {
+      "main": [
+        [
+          {
+            "node": "Consultar microsserviço de conhecimento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

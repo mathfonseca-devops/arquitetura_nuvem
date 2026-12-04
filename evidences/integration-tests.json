@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-04T10:38:17.914Z",
+  "checks": [
+    {
+      "name": "frontend responde",
+      "passed": true
+    },
+    {
+      "name": "listagem sem token é recusada",
+      "passed": true
+    },
+    {
+      "name": "pedido com bebê de idade zero",
+      "passed": true
+    },
+    {
+      "name": "idempotência preserva protocolo",
+      "passed": true
+    },
+    {
+      "name": "idade inválida é recusada",
+      "passed": true
+    },
+    {
+      "name": "atualiza acompanhamento",
+      "passed": true
+    },
+    {
+      "name": "versão antiga não sobrescreve",
+      "passed": true
+    },
+    {
+      "name": "histórico persiste",
+      "passed": true
+    },
+    {
+      "name": "cabeçalhos de correlação",
+      "passed": true
+    },
+    {
+      "name": "base documental responde",
+      "passed": true
+    },
+    {
+      "name": "consulta documental responde",
+      "passed": true
+    },
+    {
+      "name": "RAG recupera fontes importadas",
+      "passed": true
+    }
+  ],
+  "protocol": "SL-49441CC0",
+  "trace_id": "2a1b494a4a88744fc8d18635896de516"
+}

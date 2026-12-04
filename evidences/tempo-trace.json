@@ -1,0 +1,90 @@
+{
+  "batches": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "7e789230dffc"
+            }
+          },
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.33.1"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "leads-api"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "socrates"
+          },
+          "spans": [
+            {
+              "traceId": "KhtJSkqIdE/I0YY1iW3lFg==",
+              "spanId": "ItyrVDQH+VQ=",
+              "name": "POST /v1/leads",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1796380697797530104",
+              "endTimeUnixNano": "1796380697823496585",
+              "attributes": [
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "request.id",
+                  "value": {
+                    "stringValue": "707937e62522a023cade698c2db549cc"
+                  }
+                },
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/v1/leads"
+                  }
+                },
+                {
+                  "key": "http.response.status_code",
+                  "value": {
+                    "intValue": "201"
+                  }
+                },
+                {
+                  "key": "service.instance.id",
+                  "value": {
+                    "stringValue": "7e789230dffc"
+                  }
+                }
+              ],
+              "status": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

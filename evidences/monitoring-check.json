@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-04T10:44:02.787Z",
+  "targets": [
+    {
+      "url": "http://localhost:9090/metrics",
+      "health": "up",
+      "job": "prometheus"
+    },
+    {
+      "url": "http://172.24.0.8:8000/metrics",
+      "health": "up",
+      "job": "socrates-apis"
+    },
+    {
+      "url": "http://172.24.0.6:8000/metrics",
+      "health": "up",
+      "job": "socrates-apis"
+    },
+    {
+      "url": "http://172.24.0.7:8000/metrics",
+      "health": "up",
+      "job": "socrates-apis"
+    }
+  ],
+  "query": "sum(up{job=\"socrates-apis\"} and (timestamp(up{job=\"socrates-apis\"}) > time()-15))",
+  "result": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1796381042.784,
+            "3"
+          ]
+        }
+      ]
+    }
+  }
+}

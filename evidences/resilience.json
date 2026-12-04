@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-04T10:42:21.108Z",
+  "instancesBefore": [
+    "113c7f372a44",
+    "7e789230dffc"
+  ],
+  "samplesDuringStop": [
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    },
+    {
+      "status": 200,
+      "instance": "113c7f372a44"
+    }
+  ],
+  "allSuccessful": true,
+  "scope": "Uma réplica parada. Host e PostgreSQL únicos permanecem pontos de falha."
+}

@@ -1,0 +1,151 @@
+name: socrates-cloud
+x-api: &api
+  build: {context: ., dockerfile: backend/Dockerfile}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  networks: [app, data, observability]
+  depends_on:
+    postgres: {condition: service_healthy}
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')"]
+    interval: 10s
+    timeout: 4s
+    retries: 12
+    start_period: 25s
+services:
+  frontend:
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    image: socrates-frontend:1.0
+    ports: [127.0.0.1:8088:80]
+    networks: [app]
+    restart: unless-stopped
+    depends_on:
+      leads-api: {condition: service_healthy}
+      knowledge-api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, "wget -q -O /dev/null http://localhost/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  leads-api:
+    <<: *api
+    environment:
+      SERVICE_NAME: leads-api
+      DATABASE_URL: postgresql://leads_app:${LEADS_DB_PASSWORD}@postgres:5432/leads
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  knowledge-api:
+    <<: *api
+    command: [uvicorn, knowledge.main:app, --host, 0.0.0.0, --port, '8000', --no-access-log]
+    environment:
+      SERVICE_NAME: knowledge-api
+      DATABASE_URL: postgresql://knowledge_app:${KNOWLEDGE_DB_PASSWORD}@postgres:5432/knowledge
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      LLM_PROVIDER: ${LLM_PROVIDER:-extractive}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://tempo:4318/v1/traces
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      LEADS_DB_PASSWORD: ${LEADS_DB_PASSWORD}
+      KNOWLEDGE_DB_PASSWORD: ${KNOWLEDGE_DB_PASSWORD}
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/set-passwords.sh:/docker-entrypoint-initdb.d/02-passwords.sh:ro
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.retention.time=7d]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports: [127.0.0.1:9092:9090]
+    networks: [observability, monitor-ui]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: [127.0.0.1:3002:3000]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    networks: [observability, monitor-ui]
+    restart: unless-stopped
+    depends_on: [prometheus, loki, tempo]
+  loki:
+    image: grafana/loki:3.5.3
+    command: [-config.file=/etc/loki/local.yaml]
+    volumes:
+      - ./monitoring/loki.yaml:/etc/loki/local.yaml:ro
+      - loki-data:/loki
+    networks: [observability]
+    restart: unless-stopped
+  tempo:
+    image: grafana/tempo:2.8.2
+    command: [-config.file=/etc/tempo/local.yaml]
+    volumes:
+      - ./monitoring/tempo.yaml:/etc/tempo/local.yaml:ro
+      - tempo-data:/var/tempo
+    networks: [observability]
+    restart: unless-stopped
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    profiles: [automation]
+    ports: [127.0.0.1:5679:5678]
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_DATABASE: n8n
+      DB_POSTGRESDB_USER: n8n_app
+      DB_POSTGRESDB_PASSWORD: ${N8N_DB_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      N8N_DIAGNOSTICS_ENABLED: 'false'
+      N8N_SECURE_COOKIE: 'false'
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./automation:/workflows:ro
+    networks: [app, data]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama:0.11.4
+    profiles: [local-ai]
+    volumes: [ollama-data:/root/.ollama]
+    networks: [app]
+    restart: unless-stopped
+networks:
+  app: {}
+  monitor-ui: {}
+  data: {internal: true}
+  observability: {internal: true}
+volumes:
+  postgres-data: {}
+  prometheus-data: {}
+  grafana-data: {}
+  loki-data: {}
+  tempo-data: {}
+  n8n-data: {}
+  ollama-data: {}

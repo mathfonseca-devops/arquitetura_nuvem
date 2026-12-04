@@ -1,0 +1,11 @@
+.env
+ACESSOS-LOCAIS.txt
+.run/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+documentos-originais/
+*.sqlite*
+
+.startup.log

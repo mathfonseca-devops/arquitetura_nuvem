@@ -1,0 +1,18 @@
+groups:
+  - name: socrates
+    rules:
+      - alert: SocratesApiUnavailable
+        expr: up{job="socrates-apis"} == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: 'Uma instância da API está indisponível'}
+      - alert: SocratesDatabaseUnavailable
+        expr: socrates_database_ready == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: 'API sem acesso ao banco'}
+      - alert: SocratesHighErrorRate
+        expr: sum(rate(socrates_http_requests_total{status=~"5.."}[2m])) / clamp_min(sum(rate(socrates_http_requests_total[2m])), 0.001) > 0.05
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: 'Mais de 5% de erros HTTP 5xx'}

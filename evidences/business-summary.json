@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-04T10:42:45.354Z",
+  "counts": [
+    {
+      "status": "em_pesquisa",
+      "total": 6
+    },
+    {
+      "status": "recebido",
+      "total": 9
+    }
+  ]
+}

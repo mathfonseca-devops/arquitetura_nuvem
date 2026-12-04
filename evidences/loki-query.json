@@ -1,0 +1,230 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "detected_level": "info",
+          "instance": "7e789230dffc",
+          "service": "leads-api",
+          "service_name": "leads-api"
+        },
+        "values": [
+          [
+            "1796380965343042970",
+            "{\"timestamp\": 1796380965.3428862, \"level\": \"INFO\", \"service\": \"leads-api\", \"instance\": \"7e789230dffc\", \"event\": \"http_request\", \"trace_id\": \"0d2b138d08039e5d63f0f9c5c3d9f054\", \"request_id\": \"b57abb83c076171a700a0b5905ee6622\", \"method\": \"GET\", \"route\": \"/v1/leads\", \"status\": 200, \"duration_ms\": 5.75}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "detected_level": "info",
+          "instance": "30f9d513678c",
+          "service": "knowledge-api",
+          "service_name": "knowledge-api"
+        },
+        "values": [
+          [
+            "1796380963406615982",
+            "{\"timestamp\": 1796380963.4063914, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"b2db4fea1be1a601b422a5681bae09f6\", \"request_id\": \"e6190e270801d651fb223c477c077089\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 4.07}"
+          ],
+          [
+            "1796380963193442617",
+            "{\"timestamp\": 1796380963.1932743, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"9f4627bbbe6208ac7173ecd6e8d769d7\", \"request_id\": \"d684cdb16fa7f068e4483e0ef987bae7\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 2.58}"
+          ],
+          [
+            "1796380962979092047",
+            "{\"timestamp\": 1796380962.9789336, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"75a0b53e40e404cbb1f2e24d4f6a072b\", \"request_id\": \"184ca100f9461de8dc940ae64f9a56d1\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 2.85}"
+          ],
+          [
+            "1796380962762904641",
+            "{\"timestamp\": 1796380962.7626836, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"5738b826aa6884711476728d818d7288\", \"request_id\": \"0eb942ab25543a33420f3bf7e18b3dea\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 3.13}"
+          ],
+          [
+            "1796380962538507699",
+            "{\"timestamp\": 1796380962.5383053, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"54a769bad28e2e3a09526442fd592983\", \"request_id\": \"4df3d0c351527890950df7326140d8c4\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 3.0}"
+          ],
+          [
+            "1796380962320730355",
+            "{\"timestamp\": 1796380962.3205242, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"17ebbf8d24aac0196f6de1d340549090\", \"request_id\": \"a5ec34c02f8f8f52305ade885604c9e4\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 2.88}"
+          ],
+          [
+            "1796380962104754452",
+            "{\"timestamp\": 1796380962.10459, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"fe5ee4155aab09a54a0969e460dc467f\", \"request_id\": \"d17ee1e1a116e5d2a5248b674f3a4a41\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 2.95}"
+          ],
+          [
+            "1796380961888027269",
+            "{\"timestamp\": 1796380961.887813, \"level\": \"INFO\", \"service\": \"knowledge-api\", \"instance\": \"30f9d513678c\", \"event\": \"http_request\", \"trace_id\": \"f4fa10286cacaa8cf539196a6b28bdfe\", \"request_id\": \"f4f92a13abe39230a5cddb1f0a32a070\", \"method\": \"GET\", \"route\": \"/v1/documents\", \"status\": 200, \"duration_ms\": 3.06}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "detected_level": "info",
+          "instance": "113c7f372a44",
+          "service": "leads-api",
+          "service_name": "leads-api"
+        },
+        "values": [
+          [
+            "1796380962549806107",
+            "{\"timestamp\": 1796380962.5496395, \"level\": \"INFO\", \"service\": \"leads-api\", \"instance\": \"113c7f372a44\", \"event\": \"http_request\", \"trace_id\": \"1bfc1166ff119d98275afde810970819\", \"request_id\": \"80473578ce7b21a75168994e6ed8d235\", \"method\": \"GET\", \"route\": \"/v1/leads\", \"status\": 200, \"duration_ms\": 4.82}"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 19234353,
+        "linesProcessedPerSecond": 62822,
+        "totalBytesProcessed": 156453,
+        "totalLinesProcessed": 511,
+        "execTime": 0.008134,
+        "queueTime": 0.000104,
+        "subqueries": 0,
+        "totalEntriesReturned": 10,
+        "splits": 1,
+        "shards": 1,
+        "totalPostFilterLines": 511,
+        "totalStructuredMetadataBytesProcessed": 4088
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0
+        }
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 4,
+        "totalBatches": 1,
+        "totalLinesSent": 10,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "chunk": {
+            "headChunkBytes": 156453,
+            "headChunkLines": 511,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 511,
+            "headChunkStructuredMetadataBytes": 4088,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 400951,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0
+        }
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+name: Verificação manual da aplicação
+on: workflow_dispatch
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Iniciar as três camadas e observabilidade
+        run: node scripts/manage.mjs up
+      - name: Importar documento fictício e validar
+        run: |
+          node scripts/manage.mjs upload fixtures
+          node scripts/manage.mjs test
+          node scripts/manage.mjs load
+          node scripts/manage.mjs resilience
+          node scripts/manage.mjs evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-execucao-ci
+          path: evidences/
+      - name: Encerrar contêineres do runner
+        if: always()
+        run: docker compose down
